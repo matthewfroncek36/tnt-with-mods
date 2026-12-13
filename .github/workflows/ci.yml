@@ -21,7 +21,7 @@ jobs:
       - name: Install Haxelib dependencies
         shell: pwsh
         run: |
-          haxelib setup "$env:TEMP\haxelib"
+          haxelib setup .haxelib
           haxelib install flixel 5.6.1
           haxelib install flixel-addons 3.2.2
           haxelib install flixel-ui 2.6.5
