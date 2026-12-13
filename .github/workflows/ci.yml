@@ -31,10 +31,6 @@ jobs:
       - name: Install Haxelib dependencies
         shell: pwsh
         run: |
-          $env:PATH = "$env:TEMP\haxe\haxe-4.3.7;$env:PATH"
-          # Find actual haxe dir
-          $dirs = Get-ChildItem "$env:TEMP\haxe" -Directory | Where-Object { Test-Path "$($_.FullName)\haxe.exe" }
-          $haxeDir = $dirs[0].FullName
           haxelib setup "$env:TEMP\haxelib"
           haxelib install flixel 5.6.1
           haxelib install flixel-addons 3.2.2
