@@ -1,62 +1,124 @@
-name: Release
+name: Build & Release
 
 on:
-  release:
-    types: [ published ]
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag name to release (e.g., v1.0.0)'
+        required: true
+        default: 'v1.0.0'
 
 jobs:
   build:
-    runs-on: windows-latest
+    name: Build for ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-2022
+            buildArgs: windows
+            artifactName: windowsBuild
+            artifactPath: export\release\windows\bin\*
+          - name: Linux
+            os: ubuntu-latest
+            buildArgs: linux
+            artifactName: linuxBuild
+            artifactPath: export/linux/bin/*
+          - name: macOS
+            os: macos-latest
+            buildArgs: osx
+            artifactName: macBuild
+            artifactPath: export/macos/bin/*
+          - name: Android
+            os: ubuntu-latest
+            buildArgs: android
+            artifactName: androidBuild
+            artifactPath: export/android/bin/*
+          - name: iOS
+            os: macos-latest
+            buildArgs: ios
+            artifactName: iosBuild
+            artifactPath: export/ios/bin/*
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Haxe
-        shell: pwsh
-        run: |
-          $url = "https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win.zip"
-          $zip = "$env:TEMP\haxe.zip"
-          Invoke-WebRequest -Uri $url -OutFile $zip
-          Expand-Archive -Path $zip -DestinationPath "$env:TEMP\haxe"
-          $env:PATH = "$env:TEMP\haxe\haxe-4.3.7;$env:PATH"
-          haxe --version
-
-      - name: Install Haxelib dependencies
-        shell: pwsh
-        run: |
-          $env:PATH = "$env:TEMP\haxe\haxe-4.3.7;$env:PATH"
-          haxelib setup "$env:TEMP\haxelib"
-          haxelib install flixel 5.6.1
-          haxelib install flixel-addons 3.2.2
-          haxelib install flixel-ui 2.6.5
-          haxelib install away3d 5.0.9
-          haxelib install openfl 9.3.3
-          haxelib install openfl-glsl 0.2.1
-          haxelib install openfl-gpu-particles 0.0.4
-          haxelib install vector-math 3.0.1
-          haxelib install hxcpp 4.3.2
-          haxelib run lime setup
-
-      - name: Install Visual Studio Build Tools
-        uses: ilammy/msvc-dev-cmd@v1
-
-      - name: Build Windows (Release)
-        shell: pwsh
-        run: |
-          $env:PATH = "$env:TEMP\haxe\haxe-4.3.7;$env:PATH"
-          cmd /c "call `"C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat`" x64 || call `"C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat`" x64 || call `"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat`" x64"
-          lime build windows -release
-
-      - name: Zip build output
-        shell: pwsh
-        run: |
-          cd ${{ github.workspace }}/export/release/windows/bin
-          Compress-Archive -Path TNT.exe,*.dll,assets,manifest -DestinationPath TNT-Windows.zip
-
-      - name: Upload release asset
-        uses: softprops/action-gh-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Setup Haxe
+        uses: krdlab/setup-haxe@master
         with:
-          files: export/release/windows/bin/TNT-Windows.zip
+          haxe-version: 4.3.6
+
+      - name: Install Lime
+        run: haxelib install lime --quiet
+
+      - name: Install OpenFL
+        run: haxelib install openfl --quiet
+
+      - name: Install Libraries
+        run: |-
+          haxelib install hmm --quiet
+          haxelib run hmm setup
+          haxelib run hmm install --quiet
+
+      - name: Install Flixel
+        run: haxelib install flixel --quiet
+
+      - name: Install Flixel Addons
+        run: haxelib install flixel-addons --quiet
+
+      - name: Compile
+        run: haxelib run lime build ${{ matrix.buildArgs }}
+
+      - name: Fix RC2104 FNF error (Windows only)
+        if: matrix.os == 'windows-2022'
+        run: |
+          echo "#define FNF" | cat - export/debug/windows/obj/ApplicationMain.rc > /tmp/rc_debug.tmp && mv /tmp/rc_debug.tmp export/debug/windows/obj/ApplicationMain.rc
+          echo "#define FNF" | cat - export/release/windows/obj/ApplicationMain.rc > /tmp/rc_release.tmp && mv /tmp/rc_release.tmp export/release/windows/obj/ApplicationMain.rc
+
+      - name: Upload Release Asset
+        uses: actions/upload-release-asset@v1
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          upload_url: ${{ github.server_url }}/repos/${{ github.repository }}/releases/${{ github.event.inputs.tag_name }}/assets?name=${{ matrix.artifactName }}
+          file: ${{ matrix.artifactPath }}
+          asset_name: ${{ matrix.artifactName }}
+          asset_content_type: application/zip
+
+  create-release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    steps:
+      - name: Create Release
+        uses: actions/create-release@v1
+        with:
+          tag_name: ${{ github.event.inputs.tag_name }}
+          release_name: ${{ github.event.inputs.tag_name }}
+          body: |
+            ## ThursdayNightThrowdown v${{ github.event.inputs.tag_name }}
+
+            Auto-generated build from main branch.
+
+            ### Available Builds
+
+            - **Windows**: Executable binary
+            - **Linux**: Binary executable
+            - **macOS**: Binary executable  
+            - **Android**: APK/AAB file
+            - **iOS**: iOS IPA file
+
+            ### Installation
+
+            Download the appropriate build for your platform and follow the setup instructions.
+
+            ---
+            *Generated by ThursdayNightThrowdown CI/CD*
