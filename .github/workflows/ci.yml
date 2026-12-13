@@ -41,7 +41,7 @@ jobs:
       - name: Build Windows
         shell: pwsh
         run: |
-          lime build windows
+          haxelib run lime build windows
 
       - name: Upload build artifacts
         if: success()
