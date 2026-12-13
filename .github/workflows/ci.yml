@@ -30,6 +30,7 @@ jobs:
           haxelib install openfl-gpu-particles 0.0.4
           haxelib install vector-math 3.0.1
           haxelib install hxcpp 4.3.2
+          haxelib install lime 8.1.2
           haxelib run lime setup
 
       - name: Install Visual Studio Build Tools
