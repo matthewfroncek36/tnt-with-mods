@@ -2,3 +2,16 @@ export/
 .vscode/
 releases/
 promo/
+
+# Build logs
+build_log*.txt
+build_log_menus*.txt
+build_log_vc.txt
+build_log_verbose.txt
+
+# Build helper
+build.bat
+
+# OS generated files
+.DS_Store
+Thumbs.db

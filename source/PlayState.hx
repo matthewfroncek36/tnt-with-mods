@@ -128,6 +128,23 @@ class PlayState extends MusicBeatState
 	private var uiZoomTween:FlxTween;
 	private var camFollow:FlxObject;
 	private var autoCam:Bool = true;
+
+	// PORTED event system (events.json + source-mod custom events)
+	var eventNotes:Array<Dynamic> = [];
+	var eventPtr:Int = 0;
+	var camOverride:String = "";
+	var rotCam:Bool = false;
+	var rotCamSpd:Float = 1;
+	var rotCamRange:Float = 10;
+	var rotCamInd:Float = 0;
+	var dimGo:Bool = false;
+	var bgDimSprite:FlxSprite;
+	var shaggyTrail:DeltaTrail;
+	var burstSprite:FlxSprite;
+	var bobMadSprite:FlxSprite;
+	var bobMadActive:Bool = false;
+	var bobMadLastBeat:Int = -1;
+	var gfSpeedVal:Float = 1;
 	private var autoZoom:Bool = true;
 	private var autoUi:Bool = true;
 
@@ -1218,6 +1235,389 @@ class PlayState extends MusicBeatState
 				skewGrid.antialiasing = true;
 				skewGrid.setPosition(FlxG.width / 2 - skewGrid.width / 2, 600);
 				add(skewGrid);
+
+			case 'shaggyMansion': // PORTED: Shaggy mansion songs (where-are-you/eruption/kaio-ken/whats-new/blast/super-saiyan)
+			{
+				defaultCamZoom = 0.9;
+				curStage = 'shaggyMansion';
+				var bgMan:FlxSprite = new FlxSprite(-400, -160).loadGraphic(Paths.image('bg_lemon'));
+				bgMan.setGraphicSize(Std.int(bgMan.width * 1.5));
+				bgMan.updateHitbox();
+				bgMan.antialiasing = true;
+				bgMan.scrollFactor.set(0.95, 0.95);
+				bgMan.active = false;
+				add(bgMan);
+			}
+			case 'shaggySky': // PORTED: god-eater
+			{
+				defaultCamZoom = 0.65;
+				curStage = 'shaggySky';
+				var skyGod:FlxSprite = new FlxSprite(-850, -850);
+				skyGod.frames = Paths.getSparrowAtlas('god_bg');
+				skyGod.animation.addByPrefix('sky', "bg", 30);
+				skyGod.setGraphicSize(Std.int(skyGod.width * 0.8));
+				skyGod.updateHitbox();
+				skyGod.animation.play('sky');
+				skyGod.scrollFactor.set(0.1, 0.1);
+				skyGod.antialiasing = true;
+				skyGod.active = false;
+				add(skyGod);
+				var bgcloudGod:FlxSprite = new FlxSprite(-850, -1250);
+				bgcloudGod.frames = Paths.getSparrowAtlas('god_bg');
+				bgcloudGod.animation.addByPrefix('c', "cloud_smol", 30);
+				bgcloudGod.animation.play('c');
+				bgcloudGod.scrollFactor.set(0.3, 0.3);
+				bgcloudGod.antialiasing = true;
+				bgcloudGod.active = false;
+				add(bgcloudGod);
+				add(new MansionDebris(300, -800, 'norm', 0.4, 1, 0, 1));
+				add(new MansionDebris(600, -300, 'tiny', 0.4, 1.5, 0, 1));
+				add(new MansionDebris(-150, -400, 'spike', 0.4, 1.1, 0, 1));
+				add(new MansionDebris(-750, -850, 'small', 0.4, 1.5, 0, 1));
+				add(new MansionDebris(-300, -1700, 'norm', 0.75, 1, 0, 1));
+				add(new MansionDebris(-1000, -1750, 'rect', 0.75, 2, 0, 1));
+				add(new MansionDebris(-600, -1100, 'tiny', 0.75, 1.5, 0, 1));
+				add(new MansionDebris(900, -1850, 'spike', 0.75, 1.2, 0, 1));
+				add(new MansionDebris(1500, -1300, 'small', 0.75, 1.5, 0, 1));
+				add(new MansionDebris(-600, -800, 'spike', 0.75, 1.3, 0, 1));
+				add(new MansionDebris(-1000, -900, 'small', 0.75, 1.7, 0, 1));
+				var fgcloudGod:FlxSprite = new FlxSprite(-1150, -2900);
+				fgcloudGod.frames = Paths.getSparrowAtlas('god_bg');
+				fgcloudGod.animation.addByPrefix('c', "cloud_big", 30);
+				fgcloudGod.animation.play('c');
+				fgcloudGod.scrollFactor.set(0.9, 0.9);
+				fgcloudGod.antialiasing = true;
+				fgcloudGod.active = false;
+				add(fgcloudGod);
+				var bgGod:FlxSprite = new FlxSprite(-400, -160).loadGraphic(Paths.image('bg_lemon'));
+				bgGod.setGraphicSize(Std.int(bgGod.width * 1.5));
+				bgGod.updateHitbox();
+				bgGod.antialiasing = true;
+				bgGod.scrollFactor.set(0.95, 0.95);
+				bgGod.active = false;
+				add(bgGod);
+				var techoGod:FlxSprite = new FlxSprite(0, -20);
+				techoGod.frames = Paths.getSparrowAtlas('god_bg');
+				techoGod.animation.addByPrefix('r', "broken_techo", 30);
+				techoGod.setGraphicSize(Std.int(techoGod.frameWidth * 1.5));
+				techoGod.updateHitbox();
+				techoGod.animation.play('r');
+				techoGod.scrollFactor.set(0.95, 0.95);
+				techoGod.antialiasing = true;
+				techoGod.active = false;
+				add(techoGod);
+			}
+			case 'shaggyLava': // PORTED: astral-calamity/talladega/big-shot
+			{
+				defaultCamZoom = (SONG.song.toLowerCase() == 'astral-calamity') ? 0.56 : 0.6;
+				curStage = 'shaggyLava';
+				var bgbgLava:FlxSprite = new FlxSprite(-1940, -1112).loadGraphic(Paths.image('WBG/BGBG'));
+				bgbgLava.antialiasing = true; bgbgLava.scrollFactor.set(0.5, 0.5); bgbgLava.active = false; add(bgbgLava);
+				var lavaLimits:FlxSprite = new FlxSprite(-1770, 168).loadGraphic(Paths.image('WBG/LavaLimits'));
+				lavaLimits.antialiasing = true; lavaLimits.scrollFactor.set(0.55, 0.55); lavaLimits.active = false; add(lavaLimits);
+				var bgSpikesLava:FlxSprite = new FlxSprite(112, -36).loadGraphic(Paths.image('WBG/BGSpikes'));
+				bgSpikesLava.antialiasing = true; bgSpikesLava.scrollFactor.set(0.6, 0.6); bgSpikesLava.active = false; add(bgSpikesLava);
+				var spikesLava:FlxSprite = new FlxSprite(-1186, -234).loadGraphic(Paths.image('WBG/Spikes'));
+				spikesLava.antialiasing = true; spikesLava.scrollFactor.set(0.8, 0.8); spikesLava.active = false; add(spikesLava);
+				var groundLava:FlxSprite = new FlxSprite(-1320, 590).loadGraphic(Paths.image('WBG/Ground'));
+				groundLava.antialiasing = true; groundLava.scrollFactor.set(1, 1); groundLava.active = false; add(groundLava);
+			}
+			case 'shaggyOut': // PORTED: soothing-power/thunderstorm/dissasembler
+			{
+				defaultCamZoom = 0.8;
+				curStage = 'shaggyOut';
+				var skyOut:FlxSprite = new FlxSprite(-1204, -456).loadGraphic(Paths.image('OBG/sky'));
+				skyOut.antialiasing = true; skyOut.scrollFactor.set(0.15, 0.15); skyOut.active = false; add(skyOut);
+				var cloudsOut:FlxSprite = new FlxSprite(-988, -260).loadGraphic(Paths.image('OBG/clouds'));
+				cloudsOut.antialiasing = true; cloudsOut.scrollFactor.set(0.25, 0.25); cloudsOut.active = false; add(cloudsOut);
+				var backMountOut:FlxSprite = new FlxSprite(-700, -40).loadGraphic(Paths.image('OBG/backmount'));
+				backMountOut.antialiasing = true; backMountOut.scrollFactor.set(0.4, 0.4); backMountOut.active = false; add(backMountOut);
+				var middleMountOut:FlxSprite = new FlxSprite(-240, 200).loadGraphic(Paths.image('OBG/middlemount'));
+				middleMountOut.antialiasing = true; middleMountOut.scrollFactor.set(0.6, 0.6); middleMountOut.active = false; add(middleMountOut);
+				var groundOut:FlxSprite = new FlxSprite(-660, 624).loadGraphic(Paths.image('OBG/ground'));
+				groundOut.antialiasing = true; groundOut.scrollFactor.set(1, 1); groundOut.active = false; add(groundOut);
+			}
+			case 'bobSunshine': // PORTED: sunshine
+			{
+				defaultCamZoom = 0.9;
+				curStage = 'bobSunshine';
+				var bgSun:FlxSprite = new FlxSprite(-100).loadGraphic(Paths.image('bob/happysky'));
+				bgSun.updateHitbox(); bgSun.active = false; bgSun.antialiasing = true; bgSun.scrollFactor.set(0.1, 0.1); add(bgSun);
+				var groundSun:FlxSprite = new FlxSprite(-537, -158).loadGraphic(Paths.image('bob/happyground'));
+				groundSun.updateHitbox(); groundSun.active = false; groundSun.antialiasing = true; add(groundSun);
+			}
+			case 'bobWithered': // PORTED: withered
+			{
+				defaultCamZoom = 0.9;
+				curStage = 'bobWithered';
+				var bgWith:FlxSprite = new FlxSprite(-100).loadGraphic(Paths.image('bob/slightlyannyoed_sky'));
+				bgWith.updateHitbox(); bgWith.active = false; bgWith.antialiasing = true; bgWith.scrollFactor.set(0.1, 0.1); add(bgWith);
+				var groundWith:FlxSprite = new FlxSprite(-537, -158).loadGraphic(Paths.image('bob/slightlyannyoed_ground'));
+				groundWith.updateHitbox(); groundWith.active = false; groundWith.antialiasing = true; add(groundWith);
+			}
+			case 'bobHell': // PORTED: run (normal hellbob palette; happybob save-variant skipped)
+			{
+				defaultCamZoom = 0.9;
+				curStage = 'bobHell';
+				var bgHell:FlxSprite = new FlxSprite(-100).loadGraphic(Paths.image('bob/hell'));
+				bgHell.updateHitbox(); bgHell.active = false; bgHell.antialiasing = true; bgHell.scrollFactor.set(0.1, 0.1); add(bgHell);
+				var thingHell:FlxSprite = new FlxSprite(-271).loadGraphic(Paths.image('bob/middlething'));
+				thingHell.updateHitbox(); thingHell.active = false; thingHell.antialiasing = true; thingHell.scrollFactor.set(0.3, 0.3); add(thingHell);
+				var deadHell:FlxSprite = new FlxSprite(-60, 50).loadGraphic(Paths.image('bob/theydead'));
+				deadHell.updateHitbox(); deadHell.active = false; deadHell.antialiasing = true; deadHell.scrollFactor.set(0.8, 0.8); add(deadHell);
+				var groundHell:FlxSprite = new FlxSprite(-537, -158).loadGraphic(Paths.image('bob/ground'));
+				groundHell.updateHitbox(); groundHell.active = false; groundHell.antialiasing = true; add(groundHell);
+			}
+			case 'bobSlaught': // PORTED: onslaught
+			{
+				defaultCamZoom = 0.9;
+				curStage = 'bobSlaught';
+				var bgSlau:FlxSprite = new FlxSprite(-100).loadGraphic(Paths.image('bob/scary_sky'));
+				bgSlau.updateHitbox(); bgSlau.active = false; bgSlau.antialiasing = true; bgSlau.scrollFactor.set(0.1, 0.1); add(bgSlau);
+				var groundSlau:FlxSprite = new FlxSprite(-537, -158).loadGraphic(Paths.image('bob/GlitchedGround'));
+				groundSlau.updateHitbox(); groundSlau.active = false; groundSlau.antialiasing = true; add(groundSlau);
+			}
+			case 'bobTrouble': // PORTED: trouble
+			{
+				defaultCamZoom = 0.9;
+				curStage = 'bobTrouble';
+				var bgTrou:FlxSprite = new FlxSprite(-100, 10).loadGraphic(Paths.image('bob/nothappy_sky'));
+				bgTrou.updateHitbox(); bgTrou.scale.x = 1.2; bgTrou.scale.y = 1.2; bgTrou.active = false; bgTrou.antialiasing = true; bgTrou.scrollFactor.set(0.1, 0.1); add(bgTrou);
+				var groundTrou:FlxSprite = new FlxSprite(-537, -250).loadGraphic(Paths.image('bob/nothappy_ground'));
+				groundTrou.updateHitbox(); groundTrou.active = false; groundTrou.antialiasing = true; add(groundTrou);
+				var deadronTrou:FlxSprite = new FlxSprite(-700, 600).loadGraphic(Paths.image('bob/GoodHeDied'));
+				deadronTrou.updateHitbox(); deadronTrou.active = false; deadronTrou.scale.x = 0.8; deadronTrou.scale.y = 0.8; deadronTrou.antialiasing = true; add(deadronTrou);
+			}
+			case 'bobRon': // PORTED: ron / little-man
+			{
+				defaultCamZoom = 0.9;
+				curStage = 'bobRon';
+				var bgRon:FlxSprite = new FlxSprite(-100, 10).loadGraphic(Paths.image('bob/happyRon_sky'));
+				bgRon.updateHitbox(); bgRon.scale.x = 1.2; bgRon.scale.y = 1.2; bgRon.active = false; bgRon.antialiasing = true; bgRon.scrollFactor.set(0.1, 0.1); add(bgRon);
+				var groundRon:FlxSprite = new FlxSprite(-537, -250).loadGraphic(Paths.image('bob/happyRon_ground'));
+				groundRon.updateHitbox(); groundRon.active = false; groundRon.active = false; groundRon.antialiasing = true; add(groundRon);
+			}
+			case 'bnbDay': // PORTED from Bob and Bosip stage 'day' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.75;
+				curStage = 'bnbDay';
+				var bg1:FlxSprite = new FlxSprite(-970, -580).loadGraphic(Paths.image('day/BG1'));
+				bg1.scrollFactor.set(0.3, 0.3);
+				add(bg1);
+				var bg2:FlxSprite = new FlxSprite(-1240, -650).loadGraphic(Paths.image('day/BG2'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				add(bg2);
+				var bg3:FlxSprite = new FlxSprite(-630, -330).loadGraphic(Paths.image('day/BG3'));
+				add(bg3);
+			}
+			case 'bnbDead': // PORTED from Bob and Bosip stage 'dead' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.7;
+				curStage = 'bnbDead';
+				var bgDeadBnb:FlxSprite = new FlxSprite(-2000, -2000).makeGraphic(4000, 3000, 0xFF000000);
+				bgDeadBnb.scrollFactor.set(0, 0);
+				bgDeadBnb.active = false;
+				add(bgDeadBnb);
+			}
+			case 'bnbDie': // PORTED from Bob and Bosip stage 'die' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.75;
+				curStage = 'bnbDie';
+				var bg1:FlxSprite = new FlxSprite(-970, -580).loadGraphic(Paths.image('day/happy/happy_sky'));
+				bg1.scrollFactor.set(0.3, 0.3);
+				var bg2:FlxSprite = new FlxSprite(-1240, -650).loadGraphic(Paths.image('day/happy/happy_back'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				var bg3:FlxSprite = new FlxSprite(-630, -330).loadGraphic(Paths.image('day/happy/happy_front'));
+			}
+			case 'bnbDieHell': // PORTED from Bob and Bosip stage 'dieinhell' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.75;
+				curStage = 'bnbDieHell';
+				var bg1:FlxSprite = new FlxSprite(-1650, -2180).loadGraphic(Paths.image('day/hell/sky'));
+				bg1.scrollFactor.set(0.3, 0.3);
+				var bg2:FlxSprite = new FlxSprite(-1540, -1650).loadGraphic(Paths.image('day/hell/mainbg'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				var bg3:FlxSprite = new FlxSprite(-1490, -1740).loadGraphic(Paths.image('day/hell/pavement_poop'));
+			}
+			case 'bnbITB': // PORTED from Bob and Bosip stage 'ITB' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.70;
+				curStage = 'bnbITB';
+				var bg17:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/Layer 5'));
+				bg17.scrollFactor.set(0.3, 0.3);
+				add(bg17);
+				var bg16:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/Layer 4'));
+				bg16.scrollFactor.set(0.4, 0.4);
+				add(bg16);
+				var bg15:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/Layer 3'));
+				bg15.scrollFactor.set(0.6, 0.6);
+				add(bg15);
+				var bg14:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/Layer 2'));
+				bg14.scrollFactor.set(0.7, 0.7);
+				add(bg14);
+				var bg1:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/Layer 1 (back tree)'));
+				bg1.scrollFactor.set(0.7, 0.7);
+				add(bg1);
+				var bg13:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/Layer 1 (Tree)'));
+				add(bg13);
+				var bg4:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/Layer 1 (flower and grass)'));
+				add(bg4);
+				var bg9:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/layer 1 (light 1)'));
+				bg9.scrollFactor.set(0.8, 0.8);
+				var bg10:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/Layer 1 (Light 2)'));
+				bg10.scrollFactor.set(0.8, 0.8);
+			}
+			case 'bnbITBAnime': // PORTED from Bob and Bosip stage 'ITB-Anime' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.70;
+				curStage = 'bnbITBAnime';
+				var bg17:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 1'));
+				bg17.scrollFactor.set(0.3, 0.3);
+				var bg16:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 1_2'));
+				bg16.scrollFactor.set(0.4, 0.4);
+				var bg15:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 1_3'));
+				bg15.scrollFactor.set(0.5, 0.5);
+				var bg14:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 2'));
+				bg14.scrollFactor.set(0.7, 0.7);
+				var bg1:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 3'));
+				var bg13:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 4'));
+				var bg17BW:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 1 BW'));
+				bg17BW.scrollFactor.set(0.3, 0.3);
+				var bg16BW:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 1_2 BW'));
+				bg16BW.scrollFactor.set(0.4, 0.4);
+				var bg15BW:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 1_3 BW'));
+				bg15BW.scrollFactor.set(0.5, 0.5);
+				var bg14BW:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 2 BW'));
+				bg14BW.scrollFactor.set(0.7, 0.7);
+				var bg1BW:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 3 BW'));
+				var bg13BW:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/anime/MINI 4 BW'));
+			}
+			case 'bnbITBGlitch': // PORTED from Bob and Bosip stage 'ITB-Glitch' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.70;
+				curStage = 'bnbITBGlitch';
+				var bg17:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/glitch/ash1'));
+				bg17.scrollFactor.set(0.3, 0.3);
+				add(bg17);
+				var bg14:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/glitch/ash2'));
+				bg14.scrollFactor.set(0.7, 0.7);
+				add(bg14);
+				var bg7:FlxSprite = new FlxSprite(-701, -340).loadGraphic(Paths.image('ITB/glitch/ash4'));
+				add(bg7);
+			}
+			case 'bnbITBHell': // PORTED from Bob and Bosip stage 'ITB-Hell' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.70;
+				curStage = 'bnbITBHell';
+				var bg17:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/hell/JGHOST 1'));
+				bg17.scrollFactor.set(0.3, 0.3);
+				add(bg17);
+				var bg16:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/hell/JGHOST 1_2'));
+				bg16.scrollFactor.set(0.4, 0.4);
+				add(bg16);
+				var bg14:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/hell/JGHOST 2'));
+				bg14.scrollFactor.set(0.7, 0.7);
+				add(bg14);
+				var bg1:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/hell/JGHOST 3'));
+				add(bg1);
+				var bg13:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/hell/JGHOST 4'));
+				add(bg13);
+			}
+			case 'bnbITBParty': // PORTED from Bob and Bosip stage 'ITB-Party' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.70;
+				curStage = 'bnbITBParty';
+				var bg17:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/party/BLU1'));
+				bg17.scrollFactor.set(0.3, 0.3);
+				add(bg17);
+				var bg16:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/party/BLU1_1'));
+				bg16.scrollFactor.set(0.4, 0.4);
+				add(bg16);
+				var bg15:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/party/BLU1_2'));
+				bg15.scrollFactor.set(0.6, 0.6);
+				add(bg15);
+				var bg14:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/party/BLU2'));
+				bg14.scrollFactor.set(0.7, 0.7);
+				add(bg14);
+				var bg1:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/party/BLU3'));
+				add(bg1);
+				var bg7:FlxSprite = new FlxSprite(-701, -340).loadGraphic(Paths.image('ITB/party/light0'));
+				var bg13:FlxSprite = new FlxSprite(-701, -300).loadGraphic(Paths.image('ITB/party/BLU4'));
+				add(bg13);
+			}
+			case 'bnbNight': // PORTED from Bob and Bosip stage 'night' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.75;
+				curStage = 'bnbNight';
+				var bg1:FlxSprite = new FlxSprite(-970, -580).loadGraphic(Paths.image('night/BG1'));
+				bg1.scrollFactor.set(0.3, 0.3);
+				var bg2:FlxSprite = new FlxSprite(-1240, -650).loadGraphic(Paths.image('night/BG2'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				var bg3:FlxSprite = new FlxSprite(-630, -330).loadGraphic(Paths.image('night/BG3'));
+				var bg4:FlxSprite = new FlxSprite(-1390, -740).loadGraphic(Paths.image('night/BG4'));
+			}
+			case 'bnbSans': // PORTED from Bob and Bosip stage 'sans' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.75;
+				curStage = 'bnbSans';
+				var bg2:FlxSprite = new FlxSprite(-1240, -650).loadGraphic(Paths.image('night/BG2'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				var bg6:FlxSprite = new FlxSprite(-1358, -790).loadGraphic(Paths.image("sans/1"));
+				bg6.scrollFactor.set(0.6, 0.6);
+				var bg7:FlxSprite = new FlxSprite(-1248, -740).loadGraphic(Paths.image("sans/2"));
+				var bg8:FlxSprite = new FlxSprite(-1220, -740).loadGraphic(Paths.image("sans/3"));
+				bg8.scrollFactor.set(1.2, 1.2);
+				var bg4:FlxSprite = new FlxSprite(-1411, -740).loadGraphic(Paths.image("sans/Amor's room"));
+			}
+			case 'bnbSmp': // PORTED from Bob and Bosip stage 'smp' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.6;
+				curStage = 'bnbSmp';
+				var bg1:FlxSprite = new FlxSprite(-1218, -1184).loadGraphic(Paths.image('day/smp/5'));
+				bg1.scrollFactor.set(0.3, 0.3);
+				add(bg1);
+				var bg2:FlxSprite = new FlxSprite(-1218, -1095).loadGraphic(Paths.image('day/smp/4'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				add(bg2);
+				var bg3:FlxSprite = new FlxSprite(-1218, -1184).loadGraphic(Paths.image('day/smp/3'));
+				bg3.scrollFactor.set(0.8, 0.8);
+				add(bg3);
+				var bg4:FlxSprite = new FlxSprite(-1218, -1184).loadGraphic(Paths.image('day/smp/2'));
+				add(bg4);
+			}
+			case 'bnbSunset': // PORTED from Bob and Bosip stage 'sunset' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.75;
+				curStage = 'bnbSunset';
+				var bg1:FlxSprite = new FlxSprite(-970, -580).loadGraphic(Paths.image('sunset/BG1'));
+				bg1.scrollFactor.set(0.3, 0.3);
+				add(bg1);
+				var bg2:FlxSprite = new FlxSprite(-1240, -680).loadGraphic(Paths.image('sunset/BG2'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				add(bg2);
+				var bg3:FlxSprite = new FlxSprite(-630, -330).loadGraphic(Paths.image('sunset/BG3'));
+				add(bg3);
+			}
+			case 'bnbSunshit': // PORTED from Bob and Bosip stage 'sunshit' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.75;
+				curStage = 'bnbSunshit';
+				var bg1:FlxSprite = new FlxSprite(-970, -580).loadGraphic(Paths.image('sunset/happy/bosip_sky'));
+				bg1.scrollFactor.set(0.3, 0.3);
+				var bg2:FlxSprite = new FlxSprite(-1240, -680).loadGraphic(Paths.image('sunset/happy/bosip_back'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				var bg3:FlxSprite = new FlxSprite(-630, -330).loadGraphic(Paths.image('sunset/happy/bosip_front'));
+			}
+			case 'bnbSunsuck': // PORTED from Bob and Bosip stage 'sunsuck' (bg layers only; animated cameos skipped)
+			{
+				defaultCamZoom = 0.75;
+				curStage = 'bnbSunsuck';
+				var bg1:FlxSprite = new FlxSprite(-1650, -2480).loadGraphic(Paths.image('sunset/hell/sky'));
+				bg1.scrollFactor.set(0.3, 0.3);
+				var bg2:FlxSprite = new FlxSprite(-1540, -1950).loadGraphic(Paths.image('sunset/hell/mainbgron'));
+				bg2.scrollFactor.set(0.6, 0.6);
+				var bg3:FlxSprite = new FlxSprite(-1490, -2040).loadGraphic(Paths.image('sunset/hell/pavement_yeah'));
+			}
 			default:
 				defaultCamZoom = 0.9;
 				curStage = 'stage';
@@ -1426,6 +1826,10 @@ class PlayState extends MusicBeatState
 				posChar(dad, 240, 850);
 			case 'prismaStage':
 				posChar(dad, 220, 850);
+			case 'shaggyLava': // PORTED
+				posChar(dad, -65, (SONG.player2 == 'wbshaggy') ? 850 : 450);
+			case 'shaggyOut': // PORTED
+				posChar(dad, 235, 850);
 			default:
 				posChar(dad, 335, 850);
 		}
@@ -1438,6 +1842,10 @@ class PlayState extends MusicBeatState
 				posChar(boyfriend, 895, 850);
 			case 'prismaStage':
 				posChar(boyfriend, 1090, 850);
+			case 'shaggyLava': // PORTED
+				posChar(boyfriend, 1340, 910);
+			case 'shaggyOut': // PORTED
+				posChar(boyfriend, 1290, 860);
 			default:
 				posChar(boyfriend, 990, 850);
 		}
@@ -1448,10 +1856,27 @@ class PlayState extends MusicBeatState
 				posChar(gf, 568, 778);
 			case 'prismaStage':
 				posChar(gf, 663, 800);
+			case 'shaggyOut': // PORTED
+				posChar(gf, 733, 778);
 			default:
 				posChar(gf, 663, 778);
 		}
 
+
+		// PORTED from Bob's Onslaught: opponent placement offsets
+		switch (SONG.player2)
+		{
+			case 'bob' | 'gloop-bob' | 'angrybob' | 'glitched-bob':
+				dad.y += 300;
+			case 'hellbob':
+				dad.y += 350;
+			case 'ron':
+				dad.x -= 27;
+				dad.y += 268;
+			case 'little-man':
+				dad.x += 124;
+				dad.y += 644;
+		}
 		add(gf);
 
 		if (curStage == 'limo')
@@ -1459,6 +1884,38 @@ class PlayState extends MusicBeatState
 
 		add(dad);
 		add(boyfriend);
+
+		// PORTED events setup (bg dim overlay behind gf, shaggy trail, Run bobmad overlay)
+		loadPortedEvents();
+		bgDimSprite = new FlxSprite(-2000, -2000).makeGraphic(4000, 3000, 0xFF000000);
+		bgDimSprite.scrollFactor.set(0, 0);
+		bgDimSprite.alpha = 0;
+		bgDimSprite.active = false;
+		bgDimSprite.cameras = [camGame];
+		var gfIdx:Int = members.indexOf(gf);
+		if (gfIdx >= 0)
+			members.insert(gfIdx, bgDimSprite);
+		else
+			add(bgDimSprite);
+		if (SONG.player2 == 'sshaggy')
+		{
+			shaggyTrail = new DeltaTrail(dad, null, 3, 6 / 60, 0.3, 0.002);
+			shaggyTrail.visible = false;
+			add(shaggyTrail);
+		}
+		else if (SONG.player2 == 'pshaggy')
+		{
+			shaggyTrail = new DeltaTrail(dad, null, 5, 7 / 60, 0.3, 0.001);
+			add(shaggyTrail);
+		}
+		if (SONG.song.toLowerCase() == 'run')
+		{
+			bobMadSprite = new FlxSprite(-198, -118).loadGraphic(Paths.image('bob/bobscreen'));
+			bobMadSprite.scrollFactor.set(0, 0);
+			bobMadSprite.visible = false;
+			bobMadSprite.cameras = [camGame];
+			add(bobMadSprite);
+		}
 		// add(shieldSprite);
 
 		// if (!pixelSongs.contains(SONG.song.toLowerCase()))
@@ -1781,6 +2238,272 @@ class PlayState extends MusicBeatState
 
 		FlxG.stage.addEventListener(KeyboardEvent.KEY_DOWN, keyShitTap, false, 1);
 		FlxG.stage.addEventListener(KeyboardEvent.KEY_UP, keyShitRelease, false);
+	}
+
+	// ===== PORTED events (Shaggy Psych events.json + Onslaught/Bob&Bosip hardcoded moments) =====
+	function loadPortedEvents()
+	{
+		eventNotes = [];
+		eventPtr = 0;
+		var p = Paths.json(SONG.song.split("_")[0].toLowerCase() + "/events");
+		if (FileSystem.exists(p))
+		{
+			try
+			{
+				var parsed:Dynamic = Json.parse(File.getContent(p));
+				if (parsed != null)
+					eventNotes = parsed;
+			}
+			catch (e)
+			{
+				trace("PORTED events parse failed: " + e);
+			}
+		}
+	}
+
+	function checkPortedEvents()
+	{
+		while (eventPtr < eventNotes.length)
+		{
+			var ev:Dynamic = eventNotes[eventPtr];
+			if (Conductor.songPosition >= ev.time)
+			{
+				var evs:Array<Dynamic> = ev.events;
+				for (e in evs)
+					triggerPortedEvent(e[0], e[1], e[2]);
+				eventPtr++;
+			}
+			else
+				break;
+		}
+	}
+
+	function portedCharTarget(v:String):String
+	{
+		return switch (v)
+		{
+			case '0' | 'dad' | 'opponent':
+				"dad";
+			case '1' | 'bf' | 'boyfriend' | 'player':
+				"bf";
+			case '2' | 'gf':
+				"gf";
+			default:
+				v;
+		}
+	}
+
+	function swapPortedCharacter(target:String, newChar:String)
+	{
+		if (newChar == null || newChar == "")
+			return;
+		if (target == "dad")
+		{
+			var ox = dad.x;
+			var oy = dad.y;
+			remove(dad);
+			if (shaggyTrail != null)
+			{
+				remove(shaggyTrail);
+				shaggyTrail = null;
+			}
+			dad = new Character(ox, oy, newChar);
+			var bfIdx = members.indexOf(boyfriend);
+			if (bfIdx >= 0)
+				members.insert(bfIdx, dad);
+			else
+				add(dad);
+			SONG.player2 = newChar;
+			if (iconP2 != null)
+				iconP2.changeChar(newChar);
+			if (newChar == 'sshaggy')
+			{
+				shaggyTrail = new DeltaTrail(dad, null, 3, 6 / 60, 0.3, 0.002);
+				shaggyTrail.visible = false;
+				add(shaggyTrail);
+			}
+			else if (newChar == 'pshaggy')
+			{
+				shaggyTrail = new DeltaTrail(dad, null, 5, 7 / 60, 0.3, 0.001);
+				add(shaggyTrail);
+			}
+		}
+		else if (target == "bf")
+		{
+			var ox = boyfriend.x;
+			var oy = boyfriend.y;
+			remove(boyfriend);
+			boyfriend = new Boyfriend(ox, oy, newChar);
+			add(boyfriend);
+			SONG.player1 = newChar;
+			if (iconP1 != null)
+				iconP1.changeChar(newChar);
+		}
+		else if (target == "gf")
+		{
+			var ox = gf.x;
+			var oy = gf.y;
+			var vis = gf.visible;
+			remove(gf);
+			gf = new Character(ox, oy, newChar);
+			gf.visible = vis;
+			add(gf);
+		}
+	}
+
+	function portedBurstRelease(bX:Float, bY:Float)
+	{
+		FlxG.sound.play(Paths.sound('burst'), 0.6);
+		if (burstSprite != null)
+			remove(burstSprite);
+		burstSprite = new FlxSprite(bX - 1000, bY - 100);
+		burstSprite.frames = Paths.getSparrowAtlas('characters/shaggy');
+		burstSprite.animation.addByPrefix('burst', "burst", 30);
+		burstSprite.animation.play('burst');
+		burstSprite.antialiasing = true;
+		add(burstSprite);
+		new FlxTimer().start(0.5, function(tmr:FlxTimer)
+		{
+			if (burstSprite != null)
+			{
+				remove(burstSprite);
+				burstSprite = null;
+			}
+		});
+	}
+
+	function bobismadFx()
+	{
+		if (bobMadSprite == null || bobMadActive)
+			return;
+		bobMadActive = true;
+		camHUD.visible = false;
+		bobMadSprite.visible = true;
+		FlxG.sound.play(Paths.sound('bobscreen'), 1);
+		if (camGame != null)
+			camGame.shake(0.01, 0.2);
+		new FlxTimer().start(0.5, function(tmr:FlxTimer)
+		{
+			if (bobMadSprite != null)
+				bobMadSprite.visible = false;
+			camHUD.visible = true;
+			bobMadActive = false;
+		});
+	}
+
+	function spotifyAdFx()
+	{
+		var thx:FlxSprite = new FlxSprite(0, 0).loadGraphic(Paths.image('littleman/spotifyad'));
+		thx.updateHitbox();
+		thx.scrollFactor.set(0, 0);
+		thx.antialiasing = true;
+		thx.cameras = [camGame];
+		var cam = camGame != null ? camGame : FlxG.camera;
+		cam.fade(FlxColor.BLACK, 1, false, function()
+		{
+			add(thx);
+			cam.fade(FlxColor.BLACK, 1, true);
+			new FlxTimer().start(2, function(tmr:FlxTimer)
+			{
+				remove(thx);
+			});
+		}, true);
+	}
+
+	function triggerPortedEvent(eventName:String, v1:String, v2:String)
+	{
+		switch (eventName)
+		{
+			case 'Change Character':
+				swapPortedCharacter(portedCharTarget(v1), v2);
+			case 'Play Animation':
+				var t = portedCharTarget(v1);
+				var spr:Character = (t == "dad") ? dad : (t == "bf" ? boyfriend : gf);
+				if (spr != null && v2 != null && v2 != "")
+					spr.playAnim(v2, true);
+			case 'Camera Focus':
+				var t = portedCharTarget(v1);
+				camOverride = t;
+				if (t == "dad")
+					camFocusOpponent();
+				else if (t == "bf")
+					camFocusBF();
+				else if (t == "gf" && gf != null)
+				{
+					camFocus = "gf";
+					camFollow.setPosition(gf.getGraphicMidpoint().x + gf.camOffsets[0], gf.getGraphicMidpoint().y + gf.camOffsets[1]);
+				}
+			case 'Set GF Speed':
+				gfSpeedVal = Std.parseFloat(v1);
+				if (gf != null)
+				{
+					for (animName in ["danceLeft", "danceRight"])
+					{
+						var ga = gf.animation.getByName(animName);
+						if (ga != null)
+							ga.frameRate = 24 * gfSpeedVal;
+					}
+				}
+			case 'Play Sound':
+				if (v1 != null && v1 != "")
+					FlxG.sound.play(Paths.sound(v1), 1);
+			case 'Camera rotate on':
+				rotCam = true;
+				rotCamSpd = Std.parseFloat(v1);
+				rotCamRange = Std.parseFloat(v2);
+			case 'Camera rotate off':
+				rotCam = false;
+				rotCamInd = 0;
+				if (camGame != null)
+					camGame.angle = 0;
+			case 'Shaggy trail alpha':
+				if (dad != null && dad.curCharacter == 'rshaggy')
+				{
+					// source sets camLerp=2.5 for rshaggy; TNT has no camLerp var difference worth replicating (no-op)
+				}
+				else if (shaggyTrail != null)
+					shaggyTrail.visible = !(v1 == '1' || v1 == 'true');
+			case 'Toggle bg dim':
+				dimGo = !dimGo;
+			case 'Shaggy burst':
+				if (dad != null)
+					portedBurstRelease(dad.getGraphicMidpoint().x, dad.getGraphicMidpoint().y);
+			case 'Spotify Ad':
+				spotifyAdFx();
+			case 'Bobismad':
+				bobismadFx();
+			case 'Drop eye':
+				// Shaggy RPG mask collectible - intentional no-op in Freeplay/story port scope.
+		}
+	}
+
+	function updatePortedEventsFx(elapsed:Float)
+	{
+		if (rotCam)
+		{
+			rotCamInd++;
+			if (camGame != null)
+				camGame.angle = Math.sin(rotCamInd / 100 * rotCamSpd) * rotCamRange;
+		}
+		else
+			rotCamInd = 0;
+		if (bgDimSprite != null)
+		{
+			if (dimGo)
+			{
+				if (bgDimSprite.alpha < 0.5)
+					bgDimSprite.alpha += 0.01;
+			}
+			else if (bgDimSprite.alpha > 0)
+				bgDimSprite.alpha -= 0.01;
+		}
+		// Onslaught "Run": random Bobismad flashes (source PlayState.Bobismad, 10% per beat)
+		if (SONG != null && SONG.song.toLowerCase() == 'run' && startedCountdown && curBeat != bobMadLastBeat)
+		{
+			bobMadLastBeat = curBeat;
+			if (FlxG.random.bool(10))
+				bobismadFx();
+		}
 	}
 
 	function posChar(char:Character, xPos:Float, yPos:Float)
@@ -2839,6 +3562,7 @@ class PlayState extends MusicBeatState
 
 	override public function update(elapsed:Float)
 	{
+		updatePortedEventsFx(elapsed);
 		#if debug
 		if (FlxG.keys.justPressed.Q)
 		{
@@ -3078,12 +3802,12 @@ class PlayState extends MusicBeatState
 				// trace(PlayState.SONG.notes[Std.int(curStep / 16)].mustHitSection);
 			}
 
-			if (camFocus != "dad" && !PlayState.SONG.notes[Std.int(curStep / 16)].mustHitSection && autoCam)
+			if (camFocus != "dad" && !PlayState.SONG.notes[Std.int(curStep / 16)].mustHitSection && autoCam && camOverride == "")
 			{
 				camFocusOpponent();
 			}
 
-			if (camFocus != "bf" && PlayState.SONG.notes[Std.int(curStep / 16)].mustHitSection && autoCam)
+			if (camFocus != "bf" && PlayState.SONG.notes[Std.int(curStep / 16)].mustHitSection && autoCam && camOverride == "")
 			{
 				camFocusBF();
 			}
@@ -6227,6 +6951,9 @@ class PlayState extends MusicBeatState
 
 	override function stepHit()
 	{
+		if (curStep % 16 == 0)
+			camOverride = ""; // PORTED: camera focus event lasts until next section
+		checkPortedEvents();
 		if (!endingSong && !inCutscene)
 		{
 			// if (vocals.time > Conductor.songPosition + 20 + delayOffset || vocals.time < Conductor.songPosition - 20 - delayOffset)
@@ -6957,7 +7684,10 @@ class NotePool extends FlxTypedGroup<Note>
 			return cast basic;
 		}
 
-		return recycleCreateObject(ObjectClass, ObjectFactory);
+		// compat: recycleCreateObject removed in newer flixel; inline equivalent
+		var createdObj:Note = (ObjectFactory != null) ? ObjectFactory() : Type.createInstance(ObjectClass, []);
+		add(createdObj);
+		return createdObj;
 	}
 
 	override public function getFirstAvailable(?ObjectClass:Class<Note>, Force:Bool = false):Note

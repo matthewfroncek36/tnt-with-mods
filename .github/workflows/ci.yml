@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Haxe
+        uses: actions/setup-haxe@v1
+        with:
+          haxe-version: '4.3.7'
+
+      - name: Install Haxelib dependencies
+        run: |
+          haxelib install flixel 5.6.1
+          haxelib install flixel-addons 3.2.2
+          haxelib install flixel-ui 2.6.5
+          haxelib install away3d 5.0.9
+          haxelib install openfl 9.3.3
+          haxelib install openfl-glsl 0.2.1
+          haxelib install openfl-gpu-particles 0.0.4
+          haxelib install vector-math 3.0.1
+          haxelib install hxcpp 4.3.2
+          haxelib run lime setup
+
+      - name: Install Visual Studio Build Tools
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Build Windows
+        run: |
+          cd ${{ github.workspace }}
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64 || call "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat" x64 || call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
+          lime build windows
+
+      - name: Upload build artifacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tnt-windows-build
+          path: |
+            export/release/windows/bin/*.exe
+            export/release/windows/bin/*.dll
+            export/release/windows/bin/assets/**
+            export/release/windows/bin/manifest/**

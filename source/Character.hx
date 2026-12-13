@@ -435,6 +435,481 @@ class Character extends FlxNestedSkewSprite
 				setGraphicSize(Std.int(width * 6));
 				updateHitbox();
 
+			case 'wbshaggy': // PORTED from The Shaggy Mod (Psych character JSON)
+				frames = Paths.getSparrowAtlas('characters/shaggy_green');
+				animation.addByPrefix('idle', "b_Idle", 24, false);
+				animation.addByPrefix('singUP', "b_Up", 24, false);
+				animation.addByPrefix('singDOWN', "b_Down", 24, false);
+				animation.addByPrefix('singLEFT', "b_Left", 30, false);
+				animation.addByPrefix('singRIGHT', "b_Right", 24, false);
+				addOffset('idle', 0, 0);
+				addOffset('singUP', -16, 115);
+				addOffset('singDOWN', 104, -140);
+				addOffset('singLEFT', 131, -94);
+				addOffset('singRIGHT', 119, -106);
+
+			case 'spamton': // PORTED from The Shaggy Mod (Psych character JSON)
+				frames = Paths.getSparrowAtlas('characters/shaggy_spamton');
+				animation.addByPrefix('idle', "phantom_idle0", 24, false);
+				animation.addByPrefix('singUP', "phantom_up", 24, false);
+				animation.addByPrefix('singDOWN', "phantom_down", 24, false);
+				animation.addByPrefix('singLEFT', "phantom_left", 24, false);
+				animation.addByPrefix('singRIGHT', "phantom_right", 24, false);
+				addOffset('idle', 0, 0);
+				addOffset('singUP', 87, 207);
+				addOffset('singDOWN', 106, -196);
+				addOffset('singLEFT', 346, -71);
+				addOffset('singRIGHT', 34, -98);
+
+			case 'sshaggy': // PORTED from The Shaggy Mod (Psych character JSON)
+				frames = Paths.getSparrowAtlas('characters/shaggy');
+				animation.addByPrefix('idle', "shaggy_super_idle", 15, false);
+				animation.addByPrefix('singUP', "shaggy_sup0", 15, false);
+				animation.addByPrefix('singDOWN', "shaggy_sdown", 15, false);
+				animation.addByPrefix('singLEFT', "shaggy_sleft", 15, false);
+				animation.addByPrefix('singRIGHT', "shaggy_sright", 15, false);
+				addOffset('idle', 0, 0);
+				addOffset('singUP', -16, 27);
+				addOffset('singDOWN', -10, -160);
+				addOffset('singLEFT', 165, -114);
+				addOffset('singRIGHT', -1, -38);
+
+			case 'rshaggy': // PORTED from The Shaggy Mod (Psych character JSON)
+				frames = Paths.getSparrowAtlas('characters/shaggy_red');
+				animation.addByPrefix('idle', "shaggy_idle0", 30, false);
+				animation.addByPrefix('singUP', "shaggy_up", 30, false);
+				animation.addByPrefix('singDOWN', "shaggy_down", 30, false);
+				animation.addByPrefix('singLEFT', "shaggy_left", 30, false);
+				animation.addByPrefix('singRIGHT', "shaggy_right", 30, false);
+				addOffset('idle', 0, 0);
+				addOffset('singUP', -16, 27);
+				addOffset('singDOWN', -10, -160);
+				addOffset('singLEFT', 165, -114);
+				addOffset('singRIGHT', -1, -43);
+
+			case 'shaggy': // PORTED from The Shaggy Mod (Psych character JSON)
+				frames = Paths.getSparrowAtlas('characters/shaggy');
+				animation.addByPrefix('idle', "shaggy_idle0", 30, false);
+				animation.addByPrefix('singUP', "shaggy_up", 30, false);
+				animation.addByPrefix('singDOWN', "shaggy_down", 30, false);
+				animation.addByPrefix('singLEFT', "shaggy_left", 30, false);
+				animation.addByPrefix('singRIGHT', "shaggy_right", 30, false);
+				addOffset('idle', 0, 0);
+				addOffset('singUP', -16, 27);
+				addOffset('singDOWN', -10, -160);
+				addOffset('singLEFT', 165, -114);
+				addOffset('singRIGHT', -1, -38);
+
+			case 'pshaggy': // PORTED from The Shaggy Mod (Psych character JSON)
+				frames = Paths.getSparrowAtlas('characters/pshaggy');
+				animation.addByPrefix('idle', "pshaggy_idle", 30, false);
+				animation.addByPrefix('singUP', "pshaggy_up0", 30, false);
+				animation.addByPrefix('singDOWN', "pshaggy_down", 30, false);
+				animation.addByPrefix('singLEFT', "pshaggy_left", 30, false);
+				animation.addByPrefix('singRIGHT', "pshaggy_right", 30, false);
+				addOffset('idle', 0, 0);
+				addOffset('singUP', 114, 97);
+				addOffset('singDOWN', 200, -110);
+				addOffset('singLEFT', 35, 16);
+				addOffset('singRIGHT', 119, -8);
+
+			case 'zshaggy': // PORTED from The Shaggy Mod (Psych character JSON)
+				frames = Paths.getSparrowAtlas('characters/shaggy_phantom');
+				animation.addByPrefix('idle', "phantom_idle0", 24, false);
+				animation.addByPrefix('singUP', "phantom_up", 24, false);
+				animation.addByPrefix('singDOWN', "phantom_down", 24, false);
+				animation.addByPrefix('singLEFT', "phantom_left", 24, false);
+				animation.addByPrefix('singRIGHT', "phantom_right", 24, false);
+				addOffset('idle', 0, 0);
+				addOffset('singUP', 87, 257);
+				addOffset('singDOWN', 106, -196);
+				addOffset('singLEFT', 344, -49);
+				addOffset('singRIGHT', 34, -98);
+			case 'bob': // PORTED from Bob's Onslaught (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('bob/bob_asset');
+				animation.addByPrefix('idle', "bob_idle", 24, false);
+				animation.addByPrefix('singUP', 'bob_UP', 24, false);
+				animation.addByPrefix('singDOWN', 'bob_DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'bob_LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'bob_RIGHT', 24, false);
+				addOffset('idle');
+				flipX = true;
+
+			case 'glitched-bob': // PORTED from Bob's Onslaught (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('bob/ScaryBobAaaaah');
+				animation.addByPrefix('idle', "idle???-", 24, false);
+				animation.addByPrefix('singUP', 'up', 24, false);
+				animation.addByPrefix('singDOWN', 'down', 24, false);
+				animation.addByPrefix('singLEFT', 'left', 24, false);
+				animation.addByPrefix('singRIGHT', 'right', 24, false);
+				addOffset('idle');
+
+			case 'gloop-bob': // PORTED from Bob's Onslaught (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('bob/oohscary');
+				animation.addByPrefix('idle', "bob_idle", 24, false);
+				animation.addByPrefix('singUP', 'bob_UP', 24, false);
+				animation.addByPrefix('singDOWN', 'bob_DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'bob_LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'bob_RIGHT', 24, false);
+				animation.addByPrefix('Transform', 'bob_transform', 24, false);
+				addOffset('idle');
+
+			case 'angrybob': // PORTED from Bob's Onslaught (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('bob/angrybob_asset');
+				animation.addByPrefix('idle', "bob_idle", 24, false);
+				animation.addByPrefix('singUP', 'bob_UP', 24, false);
+				animation.addByPrefix('singDOWN', 'bob_DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'bob_RIGHT', 24, false);
+				animation.addByPrefix('singRIGHT', 'bob_LEFT', 24, false);
+				addOffset('idle');
+				flipX = true;
+
+			case 'hellbob': // PORTED from Bob's Onslaught (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('bob/hellbob_assets');
+				animation.addByPrefix('idle', "bobismad", 24, false);
+				animation.addByPrefix('singUP', 'lol', 24, false);
+				animation.addByPrefix('singDOWN', 'lol', 24, false);
+				animation.addByPrefix('singLEFT', 'lol', 24, false);
+				animation.addByPrefix('singRIGHT', 'lol', 24, false);
+				addOffset('idle');
+				flipX = true;
+
+			case 'ron': // PORTED from Bob's Onslaught (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('bob/Tankman');
+				animation.addByPrefix('idle', "Idle", 24, false);
+				animation.addByPrefix('singUP', 'Sing Up', 24, false);
+				animation.addByPrefix('singDOWN', 'Sing Down', 24, false);
+				animation.addByPrefix('singLEFT', 'Sing Left', 24, false);
+				animation.addByPrefix('singRIGHT', 'Sing Right', 24, false);
+				addOffset('idle');
+				addOffset('singUP', 42, 38);
+				addOffset('singLEFT', 98, -27);
+				addOffset('singRIGHT', -89, -51);
+				addOffset('singDOWN', 40, -120);
+
+			case 'little-man': // PORTED from Bob's Onslaught (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('Small_Guy');
+				animation.addByPrefix('idle', "idle", 24, false);
+				animation.addByPrefix('singUP', 'up', 24, false);
+				animation.addByPrefix('singDOWN', 'down', 24, false);
+				animation.addByPrefix('singLEFT', 'left', 24, false);
+				animation.addByPrefix('singRIGHT', 'right', 24, false);
+				addOffset('idle');
+				addOffset('singUP', -10, 8);
+				addOffset('singLEFT', -8, 0);
+				addOffset('singRIGHT', 0, 2);
+				addOffset('singDOWN', 0, -10);
+
+			case 'pizza': // PORTED from Bob's Onslaught (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('littleman/PizzaMan');
+				animation.addByPrefix('idle', "PizzasHere", 24, false);
+				animation.addByPrefix('singUP', 'Up', 24, false);
+				animation.addByPrefix('singDOWN', 'Down', 24, false);
+				animation.addByPrefix('singLEFT', 'Left', 24, false);
+				animation.addByPrefix('singRIGHT', 'Right', 24, false);
+				addOffset('idle');
+			case 'bob-bnb': // PORTED from Bob and Bosip (Kade case 'bob')
+				frames = Paths.getSparrowAtlas('characters/extra/bob_assets');
+				animation.addByPrefix('idle', 'BOB idle dance', 24, false);
+				animation.addByPrefix('singUP', 'BOB Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'BOB Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'BOB Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'BOB Sing Note RIGHT', 24, false);
+				addOffset('idle');
+				addOffset("singUP", -36, 57);
+				addOffset("singRIGHT", -32, 32);
+				addOffset("singLEFT",31, 13);
+				addOffset("singDOWN", 9, 0);
+
+			case 'bob-bnb-ex': // PORTED from Bob and Bosip (Kade case 'bob-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/bobEX');
+				animation.addByPrefix('idle', 'BOB idle dance', 24, false);
+				animation.addByPrefix('singUP', 'BOB Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'BOB Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'BOB Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'BOB Sing Note RIGHT', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 124, 67);
+				addOffset("singRIGHT", 67, -18);
+				addOffset("singLEFT", 102, 6);
+				addOffset("singDOWN", 39, -75);
+
+			case 'bosip': // PORTED from Bob and Bosip (Kade case 'bosip')
+				frames = Paths.getSparrowAtlas('characters/extra/bosip_assets');
+				animation.addByPrefix('idle', 'Bosip idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Bosip Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Bosip Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Bosip Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Bosip Sing Note RIGHT', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 23, 34);
+				addOffset("singRIGHT",4, -18);
+				addOffset("singLEFT", 47, 11);
+				addOffset("singDOWN", 42, -28);
+
+			case 'bosip-ex': // PORTED from Bob and Bosip (Kade case 'bosip-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/bosipex');
+				animation.addByPrefix('idle', 'Bosip idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Bosip Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Bosip Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Bosip Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Bosip Sing Note RIGHT', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 53, 70);
+				addOffset("singRIGHT", -5, 17);
+				addOffset("singLEFT", 106, 11);
+				addOffset("singDOWN", 71, -63);
+
+			case 'amor': // PORTED from Bob and Bosip (Kade case 'amor')
+				frames = Paths.getSparrowAtlas('characters/extra/amor_assets');
+				animation.addByPrefix('idle', 'Amor idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Amor Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Amor Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Amor Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Amor Sing Note RIGHT', 24, false);
+				animation.addByPrefix('drop', 'Amor drop', 24, false);
+				addOffset('idle');
+				addOffset("singUP", -5, 41);
+				addOffset("singRIGHT",-13, 12);
+				addOffset("singLEFT", 29, 1);
+				addOffset("singDOWN", -28, -16);
+				addOffset("drop", 38, 150);
+
+			case 'amor-ex': // PORTED from Bob and Bosip (Kade case 'amor-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/amorex');
+				animation.addByPrefix('idle', 'Amor idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Amor Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Amor Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Amor Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Amor Sing Note RIGHT', 24, false);
+				animation.addByPrefix('drop', 'Amor drop', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 15, 81);
+				addOffset("singRIGHT", -10, 6);
+				addOffset("singLEFT", 69, 22);
+				addOffset("singDOWN", -23, -22);
+				addOffset("drop", 177, 134);
+
+			case 'bluskys': // PORTED from Bob and Bosip (Kade case 'bluskys')
+				frames = Paths.getSparrowAtlas('characters/extra/Bluskys');
+				animation.addByPrefix('idle', 'Bluskys idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Bluskys Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Bluskys Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Bluskys Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Bluskys Sing Note RIGHT', 24, false);
+				animation.addByPrefix('drop', 'Bluskys Letsgo', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 7, 38);
+				addOffset("singRIGHT", -24, -23);
+				addOffset("singLEFT",-7, -22);
+				addOffset("singDOWN", -15, -23);
+				addOffset("drop", 73, 94);
+
+			case 'bluskys-ex': // PORTED from Bob and Bosip (Kade case 'bluskys-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/BluskysEX');
+				animation.addByPrefix('idle', 'Bluskys idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Bluskys Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Bluskys Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Bluskys Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Bluskys Sing Note RIGHT', 24, false);
+				animation.addByPrefix('drop', 'Bluskys Letsgo', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 38, 22);
+				addOffset("singRIGHT", -70, -24);
+				addOffset("singLEFT", 78, 5);
+				addOffset("singDOWN", 24, -20);
+				addOffset("drop", 55, 84);
+
+			case 'ash': // PORTED from Bob and Bosip (Kade case 'ash')
+				frames = Paths.getSparrowAtlas('characters/extra/ASH');
+				animation.addByPrefix('singUP', 'ASH Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'ASH Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'ASH Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'ASH Sing Note RIGHT', 24, false);
+				addOffset('danceLeft');
+				addOffset('danceRight');
+				addOffset("singUP", 93, 41);
+				addOffset("singRIGHT", -74, -23);
+				addOffset("singLEFT", 122, -74);
+				addOffset("singDOWN", -35, -93);
+				addOffset('idle');
+
+			case 'ash-ex': // PORTED from Bob and Bosip (Kade case 'ash-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/ASHEX');
+				animation.addByPrefix('singUP', 'ASH Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'ASH Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'ASH Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'ASH Sing Note RIGHT', 24, false);
+				addOffset('danceLeft');
+				addOffset('danceRight');
+				addOffset("singUP", 73, 45);
+				addOffset("singRIGHT", 16, -23);
+				addOffset("singLEFT", -68, 6);
+				addOffset("singDOWN", -25, -53);
+				addOffset('idle');
+
+			case 'minishoey': // PORTED from Bob and Bosip (Kade case 'minishoey')
+				frames = Paths.getSparrowAtlas('characters/extra/Minishoey');
+				animation.addByPrefix('idle', 'Minishoey idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Minishoey Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Minishoey Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Minishoey Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Minishoey Sing Note RIGHT', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 56, 15);
+				addOffset("singRIGHT", 9, 13);
+				addOffset("singLEFT", 46, 4);
+				addOffset("singDOWN", 6, -7);
+
+			case 'minishoey-ex': // PORTED from Bob and Bosip (Kade case 'minishoey-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/MinishoeyEX');
+				animation.addByPrefix('idle', 'Minishoey idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Minishoey Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Minishoey Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Minishoey Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Minishoey Sing Note RIGHT', 24, false);
+				addOffset('idle');
+				addOffset("singUP", -5, 11);
+				addOffset("singRIGHT", -31, -14);
+				addOffset("singLEFT", 97, -31);
+				addOffset("singDOWN", 73, -93);
+
+			case 'jghost': // PORTED from Bob and Bosip (Kade case 'jghost')
+				frames = Paths.getSparrowAtlas('characters/extra/Jghost');
+				animation.addByPrefix('idle', 'Jghost idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Jghost Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Jghost Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Jghost Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Jghost Sing Note RIGHT', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 74, 57);
+				addOffset("singRIGHT", -74, -4);
+				addOffset("singLEFT",82, -8);
+				addOffset("singDOWN", -65, -26);
+
+			case 'jghost-ex': // PORTED from Bob and Bosip (Kade case 'jghost-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/JghostEX');
+				animation.addByPrefix('idle', 'Jghost idle dance', 24, false);
+				animation.addByPrefix('singUP', 'Jghost Sing Note UP', 24, false);
+				animation.addByPrefix('singDOWN', 'Jghost Sing Note DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'Jghost Sing Note LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'Jghost Sing Note RIGHT', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 14, 9);
+				addOffset("singRIGHT", -45, -8);
+				addOffset("singLEFT", 11, -10);
+				addOffset("singDOWN", 54, -45);
+
+			case 'bob-cool': // PORTED from Bob and Bosip (Kade case 'bob-cool')
+				frames = Paths.getSparrowAtlas('characters/extra/bob_asset');
+				animation.addByPrefix('idle', 'bob_idle', 24, false);
+				animation.addByPrefix('singUP', 'bob_UP', 24, false);
+				animation.addByPrefix('singLEFT', 'bob_LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'bob_RIGHT', 24, false);
+				animation.addByPrefix('singDOWN', 'bob_DOWN', 24, false);
+				addOffset('idle');
+				addOffset("singUP");
+				addOffset("singRIGHT");
+				addOffset("singLEFT");
+				addOffset("singDOWN");
+				flipX = true;
+
+			case 'bob-cool-ex': // PORTED from Bob and Bosip (Kade case 'bob-cool-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/dreamlol_derp');
+				animation.addByPrefix('idle', 'bobEX_idle', 24, false);
+				animation.addByPrefix('singUP', 'bobEX_up', 24, false);
+				animation.addByPrefix('singLEFT', 'bobEX_left', 24, false);
+				animation.addByPrefix('singRIGHT', 'bobEX_right', 24, false);
+				animation.addByPrefix('singDOWN', 'bobEX_down', 24, false);
+				addOffset('idle');
+				addOffset("singUP");
+				addOffset("singRIGHT");
+				addOffset("singLEFT");
+				addOffset("singDOWN");
+
+			case 'gloopy': // PORTED from Bob and Bosip (Kade case 'gloopy')
+				frames = Paths.getSparrowAtlas('characters/extra/STUPID_GLOOP_MAN');
+				animation.addByPrefix('idle', 'bob_idle', 24, false);
+				animation.addByPrefix('singUP', 'bob_up', 24, false);
+				animation.addByPrefix('singDOWN', 'bob_down', 24, false);
+				animation.addByPrefix('singLEFT', 'bob_left', 24, false);
+				animation.addByPrefix('singRIGHT', 'bob_right', 24, false);
+				animation.addByPrefix('drop', 'bobismad', 24, true);
+				addOffset('idle');
+				addOffset("singUP");
+				addOffset("singRIGHT");
+				addOffset("singLEFT");
+				addOffset("singDOWN");
+				addOffset("drop", -96, -21);
+
+			case 'gloopy-ex': // PORTED from Bob and Bosip (Kade case 'gloopy-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/bo');
+				animation.addByPrefix('idle', 'bobEX_idle', 24, false);
+				animation.addByPrefix('singUP', 'bobEX_up', 24, false);
+				animation.addByPrefix('singDOWN', 'bobEX_down', 24, false);
+				animation.addByPrefix('singLEFT', 'bobEX_left', 24, false);
+				animation.addByPrefix('singRIGHT', 'bobEX_right', 24, false);
+				animation.addByPrefix('drop', 'bobismad', 24, true);
+				addOffset('idle');
+				addOffset("singUP");
+				addOffset("singRIGHT");
+				addOffset("singLEFT");
+				addOffset("singDOWN");
+				addOffset("drop", -96, -21);
+
+			case 'ronsip': // PORTED from Bob and Bosip (Kade case 'ronsip')
+				frames = Paths.getSparrowAtlas('characters/extra/kill_yourself');
+				animation.addByPrefix('idle', 'RON_IDLE', 24, false);
+				animation.addByPrefix('singUP', 'RON_UP', 24, false);
+				animation.addByPrefix('singDOWN', 'RON_DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'RON_LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'RON_RIGHT', 24, false);
+				addOffset("singDOWN", 160 -180);
+				addOffset('idle');
+				addOffset("singUP", -20, -50);
+				addOffset("singRIGHT", -30, -50);
+				addOffset("singLEFT", 600, 220);
+
+			case 'ronsip-ex': // PORTED from Bob and Bosip (Kade case 'ronsip-ex')
+				frames = Paths.getSparrowAtlas('characters/extra/stupid_dumb_ex');
+				animation.addByPrefix('idle', 'RON_IDLE', 24, false);
+				animation.addByPrefix('singUP', 'RON_UP', 24, false);
+				animation.addByPrefix('singDOWN', 'RON_DOWN', 24, false);
+				animation.addByPrefix('singLEFT', 'RON_LEFT', 24, false);
+				animation.addByPrefix('singRIGHT', 'RON_RIGHT', 24, false);
+				addOffset("singDOWN", 160 -180);
+				addOffset('idle');
+				addOffset("singUP", -20, -50);
+				addOffset("singRIGHT", -30, -50);
+				addOffset("singLEFT", 20, -10);
+
+			case 'deadbf': // PORTED from Bob and Bosip (Kade case 'deadbf')
+				frames = Paths.getSparrowAtlas('characters/extra/DEAD_BoyFriend_Ass');
+				animation.addByPrefix('idle', 'BF idle dance instance 1', 24, false);
+				animation.addByPrefix('singUP', 'BF NOTE UP instance 1', 24, false);
+				animation.addByPrefix('singRIGHT', 'BF NOTE LEFT instance 1', 24, false);
+				animation.addByPrefix('singLEFT', 'BF NOTE RIGHT instance 1', 24, false);
+				animation.addByPrefix('singDOWN', 'BF NOTE DOWN instance 1', 24, false);
+				addOffset('idle');
+				addOffset("singUP", 9, 75);
+				addOffset("singLEFT", 42, 5);
+				addOffset("singRIGHT", -34, -5);
+				addOffset("singDOWN", 20, -46);
+			case 'matt': // PORTED from ShaggyMatt mod (Kade Character.hx)
+				frames = Paths.getSparrowAtlas('characters/matt');
+				animation.addByPrefix('idle', "matt idle", 24, false);
+				animation.addByPrefix('singUP', "matt up new", 24, false);
+				animation.addByPrefix('singDOWN', "matt down new", 24, false);
+				animation.addByPrefix('singLEFT', "matt left new", 24, false);
+				animation.addByPrefix('singRIGHT', "matt right new", 24, false);
+				animation.addByPrefix('singUPmiss', "matt up miss", 24, false);
+				animation.addByPrefix('singDOWNmiss', "matt down miss", 24, false);
+				animation.addByPrefix('singLEFTmiss', "matt left miss", 24, false);
+				animation.addByPrefix('singRIGHTmiss', "matt right miss", 24, false);
+				addOffset('idle', 0, 70);
+				addOffset("singUP", -5, 80);
+				addOffset("singRIGHT", -47, 18);
+
 			case 'nothing':
 				antialiasing = false;
 				loadGraphic(FlxGraphic.fromRectangle(1, 1, FlxColor.TRANSPARENT));

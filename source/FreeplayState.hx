@@ -107,6 +107,53 @@ class FreeplayState extends MusicBeatState
 		addSong("Bopeebo", 1, "dad", 0x010);
 		addSong("Roses", 1, "senpai", 0x010);
 		addSong("Ugh", 1, "tankman", 0x010);
+		addSong("Astral-Calamity", 1, "wbshaggy"); // PORTED songs
+		addSong("Big-Shot", 1, "spamton"); // PORTED songs
+		addSong("Blast", 1, "sshaggy"); // PORTED songs
+		addSong("Dissasembler", 1, "rshaggy"); // PORTED songs
+		addSong("Eruption", 1, "shaggy"); // PORTED songs
+		addSong("God-Eater", 1, "pshaggy"); // PORTED songs
+		addSong("Kaio-Ken", 1, "sshaggy"); // PORTED songs
+		addSong("Soothing-Power", 1, "rshaggy"); // PORTED songs
+		addSong("Super-Saiyan", 1, "sshaggy"); // PORTED songs
+		addSong("Talladega", 1, "zshaggy"); // PORTED songs
+		addSong("Thunderstorm", 1, "rshaggy"); // PORTED songs
+		addSong("What's-New", 1, "shaggy"); // PORTED songs
+		addSong("Where-Are-You", 1, "shaggy"); // PORTED songs
+		addSong("Little-Man", 1, "little-man"); // PORTED songs
+		addSong("Onslaught", 1, "glitched-bob"); // PORTED songs
+		addSong("Ron", 1, "ron"); // PORTED songs
+		addSong("Run", 1, "hellbob"); // PORTED songs
+		addSong("Sunshine", 1, "bob"); // PORTED songs
+		addSong("Trouble", 1, "gloop-bob"); // PORTED songs
+		addSong("Withered", 1, "angrybob"); // PORTED songs
+		addSong("Jump-In", 1, "bob-bnb"); // PORTED songs
+		addSong("Swing", 1, "bosip"); // PORTED songs
+		addSong("Split", 1, "amor"); // PORTED songs
+		addSong("Groovy-Brass", 1, "bluskys"); // PORTED songs
+		addSong("Conscience", 1, "minishoey"); // PORTED songs
+		addSong("Intertwined", 1, "ash"); // PORTED songs
+		addSong("Yap-Squad", 1, "jghost"); // PORTED songs
+		addSong("Copy-Cat", 1, "bob-cool"); // PORTED songs
+		addSong("Jump-Out", 1, "gloopy"); // PORTED songs
+		addSong("Oblique-Fracture", 1, "amor"); // PORTED songs
+		addSong("Sans-x-Split", 1, "amor"); // PORTED songs
+		addSong("Ronald-McDonald-Slide", 1, "ronsip"); // PORTED songs
+		addSong("Jump-InEX", 1, "bob-bnb-ex"); // PORTED songs
+		addSong("SwingEX", 1, "bosip-ex"); // PORTED songs
+		addSong("SplitEX", 1, "amor-ex"); // PORTED songs
+		addSong("Groovy-BrassEX", 1, "bluskys-ex"); // PORTED songs
+		addSong("ConscienceEX", 1, "minishoey-ex"); // PORTED songs
+		addSong("IntertwinedEX", 1, "ash-ex"); // PORTED songs
+		addSong("Yap-SquadEX", 1, "jghost-ex"); // PORTED songs
+		addSong("Copy-CatEX", 1, "bob-cool-ex"); // PORTED songs
+		addSong("Jump-OutEX", 1, "gloopy-ex"); // PORTED songs
+		addSong("Oblique-FractureEX", 1, "amor-ex"); // PORTED songs
+		addSong("Ronald-McDonald-SlideEX", 1, "ronsip-ex"); // PORTED songs
+		addSong("Final-Destination", 1, "matt"); // PORTED songs
+		addSong("Power-Link", 1, "dad"); // PORTED songs
+		addSong("Revenge", 1, "matt"); // PORTED songs
+		addSong("Game-Over-EX", 1, "deadbf"); // PORTED songs
 
 		// LOAD CHARACTERS
 

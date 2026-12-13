@@ -24,7 +24,7 @@ class MainMenuState extends MusicBeatState
 
 	var menuItems:FlxTypedGroup<FlxTypedGroup<FlxSprite>>;
 
-	var optionShit:Array<String> = ['story mode', 'freeplay', 'options', 'credits'];
+	var optionShit:Array<String> = ['story mode', 'shaggy story', 'bob story', 'bob & bosip story', 'freeplay', 'options', 'credits', 'fart'];
 	var optionTweens:Map<FlxSprite, FlxTween>;
 
 	// var versionText:FlxText;
@@ -62,7 +62,7 @@ class MainMenuState extends MusicBeatState
 		for (i in 0...optionShit.length)
 		{
 			var menuItem = new FlxTypedGroup<FlxSprite>();
-			var menuBar = new FlxSprite(-266, 22 + i * 177);
+			var menuBar = new FlxSprite(-266, 40 + i * 90);
 			menuBar.loadGraphic(Paths.getImagePNG("mainmenu/item"));
 			var menuText = new FlxTextThing(0, 0, 765, optionShit[i].toUpperCase());
 			menuText.setFormat(Paths.font("bungee"), 72, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -171,6 +171,15 @@ class MainMenuState extends MusicBeatState
 						case 'story mode':
 							switchState(new StoryMenuState());
 							trace("Story Menu Selected");
+						case 'shaggy story':
+							switchState(new ShaggyStoryMenuState());
+							trace("Shaggy Story Menu Selected");
+						case 'bob story':
+							switchState(new BOBStoryMenuState());
+							trace("Bob Story Menu Selected");
+						case 'bob & bosip story':
+							switchState(new BobnBosipStoryMenuState());
+							trace("Bob and Bosip Story Menu Selected");
 						case 'freeplay':
 							FreeplayState.startingSelected = 0;
 							FreeplayState.curDifficulty = 1;
@@ -182,6 +191,9 @@ class MainMenuState extends MusicBeatState
 						case 'credits':
 							switchState(new CreditsMenu());
 							// FlxG.resetState();
+						case 'fart':
+							FlxG.sound.play(Paths.sound('fartsoundlol'), 1.0);
+							selectedSomethin = false;
 					}
 					FlxDestroyUtil.destroy(tmr);
 				});

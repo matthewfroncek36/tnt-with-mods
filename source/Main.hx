@@ -96,7 +96,7 @@ class Main extends Sprite
 	{
 		super();
 
-		addChild(new FlxGame(0, 0, Startup, 1, 144, 144, true));
+		addChild(new FlxGame(0, 0, Startup, 144, 144, true)); // compat: flixel 5.6 FlxGame has no zoom arg
 
 		openfl.Lib.current.stage.application.onExit.add(function(code)
 		{
@@ -160,6 +160,45 @@ class Main extends Sprite
 		addCharacter("lily", "Lily", "You're dinner tonight...literally.",
 			"An amnesiac zombie who knows nothing but her name. In order to find her memory, she usually eats humans and travels around various towns.",
 			"Zombie-Flower", 0xff99cc);
+
+		// PORTED character colors for Freeplay transitions
+		addCharacter("shaggy", "Shaggy", "...", "Ported character.", "Eruption", 0x33724a);
+		addCharacter("rshaggy", "Red Shaggy", "...", "Ported character.", "Thunderstorm", 0xd11a1a);
+		addCharacter("sshaggy", "Super Saiyan Shaggy", "...", "Ported character.", "SuperSaiyan", 0x33724a);
+		addCharacter("pshaggy", "Phantom Shaggy", "...", "Ported character.", "GodEater", 0x4b3372);
+		addCharacter("wbshaggy", "Shaggy (Green)", "...", "Ported character.", "Astral-Calamity", 0x000000);
+		addCharacter("zshaggy", "Phantom Shaggy Z", "...", "Ported character.", "Talladega", 0x144800);
+		addCharacter("spamton", "Spamton", "...", "Ported character.", "Big-Shot", 0x333333);
+		addCharacter("bob", "Bob", "...", "Ported character.", "Sunshine", 0xcccccc);
+		addCharacter("glitched-bob", "Glitched Bob", "...", "Ported character.", "Onslaught", 0x00ffcc);
+		addCharacter("gloop-bob", "Gloop Bob", "...", "Ported character.", "Trouble", 0x66ff66);
+		addCharacter("angrybob", "Angry Bob", "...", "Ported character.", "Withered", 0xff4444);
+		addCharacter("hellbob", "Hell Bob", "...", "Ported character.", "Run", 0xff0000);
+		addCharacter("ron", "Ron", "...", "Ported character.", "Ron", 0x8b7355);
+		addCharacter("little-man", "Little Man", "...", "Ported character.", "LittleMan", 0xffe08a);
+		addCharacter("pizza", "Pizza Man", "...", "Ported character.", "LittleMan", 0xffaa33);
+		addCharacter("bob-bnb", "Bob (Bob and Bosip)", "...", "Ported character.", "JumpIn", 0xebdd44);
+		addCharacter("bob-bnb-ex", "Bob EX", "...", "Ported character.", "JumpInEX", 0x2f2f2f);
+		addCharacter("bosip", "Bosip", "...", "Ported character.", "Swing", 0xe18b38);
+		addCharacter("bosip-ex", "Bosip EX", "...", "Ported character.", "SwingEX", 0x533d3a);
+		addCharacter("amor", "Amor", "...", "Ported character.", "Split", 0xd73c92);
+		addCharacter("amor-ex", "Amor EX", "...", "Ported character.", "SplitEX", 0x9e2947);
+		addCharacter("bluskys", "Blu", "...", "Ported character.", "GroovyBrass", 0x4975ed);
+		addCharacter("bluskys-ex", "Blu EX", "...", "Ported character.", "GroovyBrassEX", 0x4975ed);
+		addCharacter("ash", "Ash", "...", "Ported character.", "Intertwined", 0xffffff);
+		addCharacter("ash-ex", "Ash EX", "...", "Ported character.", "IntertwinedEX", 0xffffff);
+		addCharacter("minishoey", "Mini", "...", "Ported character.", "Conscience", 0x7c68a0);
+		addCharacter("minishoey-ex", "Mini EX", "...", "Ported character.", "ConscienceEX", 0x7c68a0);
+		addCharacter("jghost", "JGhost", "...", "Ported character.", "YapSquad", 0xe18450);
+		addCharacter("jghost-ex", "JGhost EX", "...", "Ported character.", "YapSquadEX", 0xe18450);
+		addCharacter("bob-cool", "Bob (Cool)", "...", "Ported character.", "CopyCat", 0xffffff);
+		addCharacter("bob-cool-ex", "Bob Cool EX", "...", "Ported character.", "CopyCatEX", 0xffffff);
+		addCharacter("gloopy", "Gloopy", "...", "Ported character.", "JumpOut", 0xebdd44);
+		addCharacter("gloopy-ex", "Gloopy EX", "...", "Ported character.", "JumpOutEX", 0xebdd44);
+		addCharacter("ronsip", "RonSip", "...", "Ported character.", "RonaldMcDonaldSlide", 0xebdd44);
+		addCharacter("ronsip-ex", "RonSip EX", "...", "Ported character.", "RonaldMcDonaldSlideEX", 0xebdd44);
+		addCharacter("deadbf", "Dead BF", "...", "Ported character.", "GameoverEX", 0xffffff);
+
 		addCharacter("atlanta", "Atlanta", "I'm pretty so-Fish-ticated myself!",
 			"A literal fish out of water, she's trying her best to fit in with the land-dwellers. All while cracking fish puns in every sentence, she can be pretty obnoxious at times.",
 			"Tune-A-Fish", 0x4c6b9b, "Ket Overkill");
@@ -180,6 +219,47 @@ class Main extends Sprite
 		setCampaign("mom", ["pico", "dad", "spooky", "atlanta", "bf", "lily", "prisma"], ["easy", "easy", "normal", "normal", "hard", "hard", "normal"]);
 		setCampaign("lily", ["bf", "atlanta", "dad", "mom", "pico", "spooky", "prisma2"], ["easy", "easy", "normal", "normal", "hard", "hard", "normal"]);
 		setCampaign("atlanta", ["mom", "spooky", "bf", "dad", "lily", "pico", "prisma2"], ["easy", "easy", "normal", "normal", "hard", "hard", "normal"]);
+
+		// PORTED alt story campaigns (per-mod trails; empty trail = menu plays char's signature song)
+		setCampaign("shaggy", ["wbshaggy", "spamton", "sshaggy", "rshaggy", "shaggy", "pshaggy", "zshaggy"],
+			["normal", "normal", "normal", "normal", "normal", "normal", "normal"]);
+		setCampaign("bob", ["bob", "gloop-bob", "glitched-bob", "angrybob", "hellbob", "ron", "little-man"],
+			["normal", "normal", "normal", "normal", "normal", "normal", "normal"]);
+		setCampaign("bob-bnb", ["bob-bnb", "bosip", "amor", "bluskys", "ash", "minishoey", "jghost", "bob-cool", "gloopy", "ronsip"],
+			["normal", "normal", "normal", "normal", "normal", "normal", "normal", "normal", "normal", "normal"]);
+		setCampaign("rshaggy", [], []);
+		setCampaign("sshaggy", [], []);
+		setCampaign("pshaggy", [], []);
+		setCampaign("wbshaggy", [], []);
+		setCampaign("zshaggy", [], []);
+		setCampaign("spamton", [], []);
+		setCampaign("glitched-bob", [], []);
+		setCampaign("gloop-bob", [], []);
+		setCampaign("angrybob", [], []);
+		setCampaign("hellbob", [], []);
+		setCampaign("ron", [], []);
+		setCampaign("little-man", [], []);
+		setCampaign("pizza", [], []);
+		setCampaign("bob-bnb-ex", [], []);
+		setCampaign("bosip", [], []);
+		setCampaign("bosip-ex", [], []);
+		setCampaign("amor", [], []);
+		setCampaign("amor-ex", [], []);
+		setCampaign("bluskys", [], []);
+		setCampaign("bluskys-ex", [], []);
+		setCampaign("ash", [], []);
+		setCampaign("ash-ex", [], []);
+		setCampaign("minishoey", [], []);
+		setCampaign("minishoey-ex", [], []);
+		setCampaign("jghost", [], []);
+		setCampaign("jghost-ex", [], []);
+		setCampaign("bob-cool", [], []);
+		setCampaign("bob-cool-ex", [], []);
+		setCampaign("gloopy", [], []);
+		setCampaign("gloopy-ex", [], []);
+		setCampaign("ronsip", [], []);
+		setCampaign("ronsip-ex", [], []);
+		setCampaign("deadbf", [], []);
 	}
 
 	public static function changeFramerate(newRate:Int)
