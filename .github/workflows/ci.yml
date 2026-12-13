@@ -14,19 +14,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Haxe
-        shell: pwsh
-        run: |
-          $url = "https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win.zip"
-          $zip = "$env:TEMP\haxe.zip"
-          Invoke-WebRequest -Uri $url -OutFile $zip
-          Expand-Archive -Path $zip -DestinationPath "$env:TEMP\haxe"
-          $haxeDir = "$env:TEMP\haxe\haxe-4.3.7"
-          if (!(Test-Path "$haxeDir\haxe.exe")) {
-            $dirs = Get-ChildItem "$env:TEMP\haxe" -Directory
-            $haxeDir = $dirs[0].FullName
-          }
-          echo "$haxeDir" >> $env:GITHUB_PATH
+      - uses: krdlab/setup-haxe@master
+        with:
+          haxe-version: 4.3.4
 
       - name: Install Haxelib dependencies
         shell: pwsh
