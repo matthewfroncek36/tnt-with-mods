@@ -11,6 +11,14 @@ build_log_verbose.txt
 
 # Build helper
 build.bat
+setup/
+
+# Haxe debug logs
+debug_nocomp.hxml
+haxe_cmd.log
+haxe_nocomp.log
+haxe_output.txt
+haxe_plain.log
 
 # OS generated files
 .DS_Store
