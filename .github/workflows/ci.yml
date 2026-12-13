@@ -14,14 +14,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - uses: krdlab/setup-haxe@master
+      - name: Install Haxe
+        uses: actions/setup-haxe@v1
         with:
-          haxe-version: 4.3.4
+          haxe-version: '4.3.7'
 
       - name: Install Haxelib dependencies
-        shell: pwsh
         run: |
-          haxelib setup .haxelib
           haxelib install flixel 5.6.1
           haxelib install flixel-addons 3.2.2
           haxelib install flixel-ui 2.6.5
@@ -31,17 +30,16 @@ jobs:
           haxelib install openfl-gpu-particles 0.0.4
           haxelib install vector-math 3.0.1
           haxelib install hxcpp 4.3.2
-          # Pin lime to release version (not git) to avoid C++20-only OpenAL code
-          haxelib install lime 8.1.2
           haxelib run lime setup
 
       - name: Install Visual Studio Build Tools
         uses: ilammy/msvc-dev-cmd@v1
 
       - name: Build Windows
-        shell: pwsh
         run: |
-          haxelib run lime build windows
+          cd ${{ github.workspace }}
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64 || call "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvarsall.bat" x64 || call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
+          lime build windows
 
       - name: Upload build artifacts
         if: success()
