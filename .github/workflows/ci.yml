@@ -38,7 +38,7 @@ jobs:
 
       - name: Build Windows
         run: |
-          lime build windows
+          haxelib run lime build windows
 
       - name: Upload build artifacts
         if: success()
