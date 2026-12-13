@@ -101,10 +101,8 @@
     },
     {
       "name": "lime",
-      "type": "git",
-      "dir": null,
-      "ref": "develop",
-      "url": "https://github.com/openfl/lime.git"
+      "type": "haxelib",
+      "version": "8.2.2"
     },
     {
       "name": "openfl",
@@ -153,8 +151,10 @@
     },
     {
       "name": "openfl-gpu-particles",
-      "type": "haxelib",
-      "version": null
+      "type": "git",
+      "dir": null,
+      "ref": "aec01215df6cc1fc84e2433228f4928ef817ca4f",
+      "url": "https://github.com/rainyt/openfl-gpu-particles"
     },
     {
       "name": "vector-math",

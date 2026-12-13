@@ -39,7 +39,7 @@ jobs:
           haxelib install away3d 5.0.9
           haxelib install openfl 9.3.3
           haxelib install openfl-glsl 0.2.1
-          haxelib install openfl-gpu-particles 0.0.4
+          haxelib git openfl-gpu-particles https://github.com/rainyt/openfl-gpu-particles aec01215df6cc1fc84e2433228f4928ef817ca4f
           haxelib install vector-math 3.0.1
           haxelib install hxcpp 4.3.2
           # Pin lime to release version (not git) to avoid C++20-only OpenAL code
